@@ -1,0 +1,36 @@
+.detail-card{
+    width: 700px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    background: #fff;
+}
+.detail-card:hover{
+    transform: translateY(-5px);
+}
+
+.detail-card-title{
+    font-size: 2rem;
+    margin: 0 0 10px;
+}
+
+.detail-card-content{
+    font-size: 1.2rem;
+    margin: 0 0 15px;
+
+}
+.detail-image-container {
+    width: 100%;                /* ширина контейнера на всю ширину родителя */
+    max-width: 600px;           /* максимальная ширина контейнера */
+    height: 400px;              /* фиксированная высота контейнера */
+    margin: 0 auto;             /* центрирование */
+    overflow: hidden;           /* скрыть выходящее за пределы (не обязательно, если используем contain) */
+}
+
+.detail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;        /* изображение масштабируется, чтобы полностью поместиться внутри контейнера */
+}

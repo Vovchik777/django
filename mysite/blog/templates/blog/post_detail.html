@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} {{ post.title }} {% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static '/css/blog/post_detail.css' %}">
+{% endblock %}
+{% block content %}
+
+<div class="detail-card">
+    <h1 class="detail-card-title">{{ post.title|upper }} {% if post.author %} -  {{ post.author.profile.nickname }} {% endif %}- {{ post.created_at|date:"d.m.Y" }}</h1>
+    <p class="detail-card-content">{{ post.content }}</p>
+    {% if post.image %}
+        <div class="detail-image-container">
+            <img class="detail-image" src="{{ post.image.url }}" alt="{{ post.title }}">
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

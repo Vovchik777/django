@@ -1,0 +1,21 @@
+from django import forms
+from django.core.exceptions import ValidationError
+from .models import Post
+
+
+class PostForm(forms.ModelForm):  # форма для создания поста
+    def clean_title(self):
+        title = self.cleaned_data["title"]
+        if "спам" in title.lower():
+            raise ValidationError('Заголовок не должен содержать слово "спам"')
+        return title
+
+    def clean_content(self):
+        content = self.cleaned_data["content"]
+        if "жопа" in content.lower():
+            raise ValidationError("сам ты жопа")
+        return content
+
+    class Meta:
+        model = Post
+        fields = ["title", "content", "image"]

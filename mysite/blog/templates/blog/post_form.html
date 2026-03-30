@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Создание поста{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div>
+        {{ form.title.label_tag }}
+        {{ form.title }}
+        <div class="title-errors">{{ form.title.errors }}</div>
+    </div>
+    <div>
+        {{ form.content.label_tag }}
+        {{ form.content }}
+        <div class="content-errors">{{ form.content.errors }}</div>
+    </div>
+    <div>
+        {{ form.image.label_tag }}
+        {{ form.image }}
+        <div class="image-errors">{{ form.image.errors }}</div>
+    </div>
+
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}
