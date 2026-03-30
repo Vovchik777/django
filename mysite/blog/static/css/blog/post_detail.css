@@ -1,36 +1,210 @@
-.detail-card{
-    width: 700px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+/* Стили для детальной страницы поста */
+.detail-card {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 40px;
+    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    position: relative;
     overflow: hidden;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    transition: transform 0.2s;
-    background: #fff;
-}
-.detail-card:hover{
-    transform: translateY(-5px);
 }
 
-.detail-card-title{
-    font-size: 2rem;
-    margin: 0 0 10px;
+.detail-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #6a11cb, #2575fc, #00b09b);
+    border-radius: 24px 24px 0 0;
 }
 
-.detail-card-content{
-    font-size: 1.2rem;
-    margin: 0 0 15px;
-
+.detail-card-title {
+    font-size: 2.8rem;
+    margin: 0 0 25px;
+    color: #222;
+    line-height: 1.2;
+    font-weight: 800;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
 }
+
+.detail-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    font-size: 1.1rem;
+    color: #666;
+}
+
+.detail-card-author {
+    font-weight: 700;
+    color: #6a11cb;
+}
+
+.detail-card-date {
+    font-style: italic;
+    background: #f1f1f1;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.detail-card-content {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: #444;
+    margin: 0 0 40px;
+    white-space: pre-line;
+}
+
 .detail-image-container {
-    width: 100%;                /* ширина контейнера на всю ширину родителя */
-    max-width: 600px;           /* максимальная ширина контейнера */
-    height: 400px;              /* фиксированная высота контейнера */
-    margin: 0 auto;             /* центрирование */
-    overflow: hidden;           /* скрыть выходящее за пределы (не обязательно, если используем contain) */
+    width: 100%;
+    max-width: 800px;
+    margin: 30px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    border: 5px solid white;
 }
 
 .detail-image {
     width: 100%;
-    height: 100%;
-    object-fit: contain;        /* изображение масштабируется, чтобы полностью поместиться внутри контейнера */
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.detail-image:hover {
+    transform: scale(1.03);
+}
+
+/* Блок действий (кнопки изменения/удаления) */
+.detail-actions {
+    display: flex;
+    gap: 20px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid #eee;
+}
+
+.action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    border: none;
+    cursor: pointer;
+    min-width: 180px;
+}
+
+.action-button.edit {
+    background: linear-gradient(135deg, #00b09b, #96c93d);
+    color: white;
+}
+
+.action-button.edit:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 176, 155, 0.4);
+    background: linear-gradient(135deg, #009688, #8bc34a);
+}
+
+.action-button.delete {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: white;
+}
+
+.action-button.delete:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(255, 65, 108, 0.4);
+    background: linear-gradient(135deg, #e53935, #ff3d00);
+}
+
+.action-button:active {
+    transform: translateY(0);
+}
+
+/* Сообщение "Вы автор" */
+.author-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(106, 17, 203, 0.3);
+}
+
+/* Кнопка "Назад" в левом верхнем углу (вне карточки, вне навигации) */
+.detail-back-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 24px;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.detail-back-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(108, 117, 125, 0.5);
+    color: white;
+    background: linear-gradient(135deg, #5a6268 0%, #343a40 100%);
+}
+
+.detail-back-button:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(108, 117, 125, 0.4);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .detail-card {
+        padding: 25px;
+        margin: 20px;
+        margin-top: 60px; /* чтобы карточка не перекрывалась кнопкой */
+    }
+
+    .detail-card-title {
+        font-size: 2.2rem;
+    }
+
+    .detail-card-content {
+        font-size: 1.1rem;
+    }
+
+    .detail-actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .action-button {
+        width: 100%;
+        min-width: unset;
+        padding-left: 20px;
+    }
 }

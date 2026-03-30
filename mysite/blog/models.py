@@ -6,14 +6,6 @@ from django.contrib.auth.models import User
 
 
 # Create your models here.
-class Author(models.Model):
-    name = models.CharField(max_length=200)
-    email = models.EmailField(unique=True)
-
-    def __str__(self):
-        return f"{self.name} ( {self.email} )"
-
-
 class Category(models.Model):
     name = models.CharField(max_length=200)
 

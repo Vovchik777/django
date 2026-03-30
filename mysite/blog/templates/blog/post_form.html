@@ -1,25 +1,34 @@
 {% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static '/css/blog/post_form.css' %}">
+{% endblock %}
 {% block title %}Создание поста{% endblock %}
 {% block content %}
-<form method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{ form.non_field_errors }}
-    <div>
-        {{ form.title.label_tag }}
-        {{ form.title }}
-        <div class="title-errors">{{ form.title.errors }}</div>
+<div class="form-container">
+    <div class="back-button-container">
+        <a href="{% url 'blog:post_list' %}" class="back-button">← Назад к списку постов</a>
     </div>
-    <div>
-        {{ form.content.label_tag }}
-        {{ form.content }}
-        <div class="content-errors">{{ form.content.errors }}</div>
-    </div>
-    <div>
-        {{ form.image.label_tag }}
-        {{ form.image }}
-        <div class="image-errors">{{ form.image.errors }}</div>
-    </div>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div>
+            {{ form.title.label_tag }}
+            {{ form.title }}
+            <div class="title-errors">{{ form.title.errors }}</div>
+        </div>
+        <div>
+            {{ form.content.label_tag }}
+            {{ form.content }}
+            <div class="content-errors">{{ form.content.errors }}</div>
+        </div>
+        <div>
+            {{ form.image.label_tag }}
+            {{ form.image }}
+            <div class="image-errors">{{ form.image.errors }}</div>
+        </div>
 
-    <button type="submit">Сохранить</button>
-</form>
+        <button type="submit" class="submit-button">Сохранить</button>
+    </form>
+</div>
 {% endblock %}

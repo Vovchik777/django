@@ -1,4 +1,7 @@
 from django.shortcuts import redirect, render
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin
+
 from django.views.generic import DetailView, ListView
 from .forms import PostForm
 from .models import Post
@@ -13,11 +16,17 @@ class PostListView(ListView):
         return Post.objects.filter(deleted_at__isnull=True).order_by("-created_at")
 
 
-class PostDetailView(DetailView):
+class PostDetailView(LoginRequiredMixin, DetailView):
     model = Post
     template_name = "blog/post_detail.html"
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["is_author"] = self.request.user == self.object.author
+        return context
 
+
+@login_required
 def create_form(request):
     if request.method == "POST":
         form = PostForm(request.POST, request.FILES)

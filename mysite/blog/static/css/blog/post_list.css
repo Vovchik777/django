@@ -1,26 +1,149 @@
-.post-card{
-    width: 500px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+.content-wrapper {
+    position: relative;
+    padding: 20px;
+}
+
+.create-post-container {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 20px;
+    z-index: 10;
+}
+
+/* Сетка для карточек */
+.posts-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    list-style: none;
+    padding: 0;
+}
+
+.post-card {
+    background: linear-gradient(145deg, #ffffff, #f5f5f5);
+    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    transition: transform 0.2s;
-    background: #fff;
-}
-.post-card:hover{
-    transform: translateY(-5px);
-}
-
-.post-card-title{
-    font-size: 2rem;
-    margin: 0 0 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    min-height: 280px;
 }
 
-.post-card-content{
-    font-size: 1.2rem;
+.post-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #6a11cb, #2575fc, #00b09b);
+    border-radius: 20px 20px 0 0;
+}
+
+.post-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(106, 17, 203, 0.2);
+    border-color: rgba(106, 17, 203, 0.2);
+}
+
+.post-card a {
+    display: block;
+    flex-grow: 1;
+}
+
+.post-card-title {
+    font-size: 1.8rem;
     margin: 0 0 15px;
-
+    color: #333;
+    line-height: 1.3;
+    font-weight: 700;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
+
+.post-card-content {
+    font-size: 1.1rem;
+    margin: 0 0 20px;
+    color: #555;
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+.post-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    font-size: 0.9rem;
+    color: #888;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.post-card-author {
+    font-weight: 600;
+    color: #6a11cb;
+}
+
+.post-card-date {
+    font-style: italic;
+}
+
+/* Стили для кнопки создания поста */
+.post_create_href {
+    display: inline-block;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(106, 17, 203, 0.3);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.post_create_href::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+    z-index: -1;
+}
+
+.post_create_href:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(106, 17, 203, 0.5);
+    color: white;
+}
+
+.post_create_href:hover::before {
+    left: 100%;
+}
+
+.post_create_href:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(106, 17, 203, 0.4);
+}
+
 a {
     color: inherit;
     text-decoration: none;

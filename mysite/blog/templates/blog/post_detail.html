@@ -6,13 +6,42 @@
 {% endblock %}
 {% block content %}
 
+
 <div class="detail-card">
-    <h1 class="detail-card-title">{{ post.title|upper }} {% if post.author %} -  {{ post.author.profile.nickname }} {% endif %}- {{ post.created_at|date:"d.m.Y" }}</h1>
+    <a href="{% url 'blog:post_list' %}" class="detail-back-button">← Назад к списку</a>
+
+    {% if is_author %}
+        <div class="author-badge">Вы автор этого поста</div>
+    {% endif %}
+    
+    <h1 class="detail-card-title">{{ post.title|upper }}</h1>
+    
+    <div class="detail-card-meta">
+        <div class="detail-card-author">
+            {% if post.author %}
+                Автор: {{ post.author.profile.nickname }}
+            {% else %}
+                Автор: Аноним
+            {% endif %}
+        </div>
+        <div class="detail-card-date">
+            Опубликовано: {{ post.created_at|date:"d.m.Y H:i" }}
+        </div>
+    </div>
+    
     <p class="detail-card-content">{{ post.content }}</p>
+    
     {% if post.image %}
         <div class="detail-image-container">
             <img class="detail-image" src="{{ post.image.url }}" alt="{{ post.title }}">
         </div>
+    {% endif %}
+    
+    {% if is_author %}
+    <div class="detail-actions">
+        <a href="#" class="action-button edit">Редактировать пост</a>
+        <a href="#" class="action-button delete">Удалить пост</a>
+    </div>
     {% endif %}
 </div>
 

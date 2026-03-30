@@ -2,7 +2,17 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #d39595;
+    /* Вариант 1: Нежный градиент (по умолчанию) */
+    /* background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); */
+    /* Вариант 2: Тёплый градиент */
+    /* background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); */
+    /* Вариант 3: Холодный градиент */
+    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+    /* Вариант 4: Пастельный градиент */
+    /* background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%); */
+    /* Вариант 5: Градиент с акцентом */
+    /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    min-height: 100vh;
 }
 
 a {

@@ -8,26 +8,42 @@
 {% block title %}Список постов{% endblock %}
 
 {% block content %}
-{% if posts %}
-<h1>Список постов:</h1>
-    <ul>
-    {% for post in posts %}
-        <li>
-            <div class="post-card">
-                <a href="{% url 'blog:post_detail' post.id %}">
-                    <h1 class="post-card-title">{{ post.title|upper }} - {{ post.author.profile.nickname }}</h1>
-                    {% if post.content|length >= 10 %}
-                        <p class="post-card-content">{{ post.content|slice:":7" }}...</p>
-                    {% else %}
-                        <p class="post-card-content">{{ post.content}}</p>
-
-                    {% endif %}
-                        
-                </a>    
-            </div>
-    {% endfor %}
+<div class="content-wrapper">
+    {% if user.is_authenticated %}
+    <div class="create-post-container">
+        <a href="{% url 'blog:post_create' %}" class="post_create_href">Создать пост</a>
+    </div>
+    {% endif %}
+    {% if posts %}
+    <h1>Список постов:</h1>
+    <ul class="posts-list">
+        {% for post in posts %}
+            <li>
+                <div class="post-card">
+                    <a href="{% url 'blog:post_detail' post.id %}">
+                        <h1 class="post-card-title">{{ post.title|upper }}</h1>
+                        {% if post.content|length >= 100 %}
+                            <p class="post-card-content">{{ post.content|slice:":100" }}...</p>
+                        {% else %}
+                            <p class="post-card-content">{{ post.content }}</p>
+                        {% endif %}
+                    </a>
+                    <div class="post-card-meta">
+                        <span class="post-card-author">
+                            {% if post.author %}
+                                {{ post.author.profile.nickname }}
+                            {% else %}
+                                Аноним
+                            {% endif %}
+                        </span>
+                        <span class="post-card-date">{{ post.created_at|date:"d.m.Y" }}</span>
+                    </div>
+                </div>
+            </li>
+        {% endfor %}
     </ul>
-{% else %}
-    <p>Постов пока нет.</p>
-{% endif %}
+    {% else %}
+        <p>Постов пока нет.</p>
+    {% endif %}
+</div>
 {% endblock %}

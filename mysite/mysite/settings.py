@@ -30,6 +30,7 @@ ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
 LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "blog:post_list"
 
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -115,7 +116,7 @@ AUTHENTICATION_BACKENDS = [
 
 LANGUAGE_CODE = "ru-ru"
 
-TIME_ZONE = "UTC"
+TIME_ZONE = "Europe/Moscow"
 
 USE_I18N = True
 
