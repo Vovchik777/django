@@ -8,6 +8,8 @@ class PostForm(forms.ModelForm):  # форма для создания пост�
         title = self.cleaned_data["title"]
         if "спам" in title.lower():
             raise ValidationError('Заголовок не должен содержать слово "спам"')
+        if len(title) > 200:
+            raise ValidationError("Заголовок не может содержать более 200 символов")
         return title
 
     def clean_content(self):

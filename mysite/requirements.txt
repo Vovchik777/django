@@ -1,0 +1,4 @@
+django
+uuid
+Pillow
+django-uuslug

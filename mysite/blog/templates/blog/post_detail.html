@@ -12,6 +12,10 @@
 
     {% if is_author %}
         <div class="author-badge">Вы автор этого поста</div>
+        <div class="detail-actions">
+            <a href="#" class="action-button edit">Редактировать пост</a>
+            <a href="#" class="action-button delete">Удалить пост</a>
+        </div>
     {% endif %}
     
     <h1 class="detail-card-title">{{ post.title|upper }}</h1>
@@ -37,12 +41,6 @@
         </div>
     {% endif %}
     
-    {% if is_author %}
-    <div class="detail-actions">
-        <a href="#" class="action-button edit">Редактировать пост</a>
-        <a href="#" class="action-button delete">Удалить пост</a>
-    </div>
-    {% endif %}
 </div>
 
 {% endblock %}

@@ -10,10 +10,20 @@
     <title>ВОВКА - {% block title %}{% endblock %}</title>
 </head>
 <body>
+    <!-- Контейнер для уведомлений -->
+    <div class="messages-container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
     <header>
         {% if user.is_authenticated %}
             <nav>
-
                 <ul>
                     <li>
                         <h1><a href="{% url 'root' %}">Какая то хрень</a></h1>
@@ -21,11 +31,10 @@
                     <li>
                         <h1>Добро пожаловать, {{ user.profile.nickname }}</h1>
                     </li>
-                
                     <li>
                         <form action="{% url 'accounts:logout' %}" method="post">
                             {% csrf_token %}
-                            <button type="submit" class = "logout-button">Logout</button>
+                            <button type="submit" class="logout-button">Logout</button>
                         </form>
                     </li>
                 </ul>
@@ -34,5 +43,28 @@
     </header>
 
     {% block content %}{% endblock %}
+    
+    <script>
+        // Закрытие уведомлений (как выше)
+        document.querySelectorAll('.alert').forEach(alert => {
+            if (!alert.querySelector('.alert-close')) {
+                const closeBtn = document.createElement('button');
+                closeBtn.innerHTML = '×';
+                closeBtn.className = 'alert-close';
+                closeBtn.onclick = () => {
+                    alert.classList.add('fade-out');
+                    setTimeout(() => alert.remove(), 300);
+                };
+                alert.appendChild(closeBtn);
+            }
+            
+            setTimeout(() => {
+                if (alert && alert.parentNode) {
+                    alert.classList.add('fade-out');
+                    setTimeout(() => alert.remove(), 300);
+                }
+            }, 5000);
+        });
+    </script>
 </body>
-</html>
+</html> 

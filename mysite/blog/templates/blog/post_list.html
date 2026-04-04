@@ -20,7 +20,7 @@
         {% for post in posts %}
             <li>
                 <div class="post-card">
-                    <a href="{% url 'blog:post_detail' post.id %}">
+                    <a href="{% url 'blog:post_detail' post.slug %}">
                         <h1 class="post-card-title">{{ post.title|upper }}</h1>
                         {% if post.content|length >= 100 %}
                             <p class="post-card-content">{{ post.content|slice:":100" }}...</p>
