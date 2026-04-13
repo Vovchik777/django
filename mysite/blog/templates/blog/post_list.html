@@ -1,10 +1,8 @@
 {% extends 'base.html' %}
-
 {% load static %}
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static '/css/blog/post_list.css' %}">
+<link rel="stylesheet" href="{% static '/css/blog/post_list.css' %}">
 {% endblock %}
-
 {% block title %}Список постов{% endblock %}
 
 {% block content %}
@@ -14,36 +12,54 @@
         <a href="{% url 'blog:post_create' %}" class="post_create_href">Создать пост</a>
     </div>
     {% endif %}
+
     {% if posts %}
-    <h1>Список постов:</h1>
+    <h1 class="title-posts">Список постов:</h1>
     <ul class="posts-list">
         {% for post in posts %}
-            <li>
-                <div class="post-card">
-                    <a href="{% url 'blog:post_detail' post.slug %}">
-                        <h1 class="post-card-title">{{ post.title|upper }}</h1>
-                        {% if post.content|length >= 100 %}
-                            <p class="post-card-content">{{ post.content|slice:":100" }}...</p>
-                        {% else %}
-                            <p class="post-card-content">{{ post.content }}</p>
-                        {% endif %}
-                    </a>
+        <li class="post-card">
+            <a href="{% url 'blog:post_detail' post.slug %}"
+                class="post-card-link {% if not post.image %}no-image{% endif %}">
+                {% if post.image %}
+                <div class="post-image-link">
+                    <img class="post-card-image" src="{{ post.image.url }}" alt="{{ post.title }}">
+                </div>
+                {% endif %}
+                <div class="post-card-content-wrapper">
+                    {% if post.categories.all %}
+                    <div class="post-categories">
+                        {% for category in post.categories.all %}
+                        <span class="post-category post-category--{{ category.name|slugify }}">{{ category.name
+                            }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    <h2 class="post-card-title">{{ post.title|upper }}</h2>
+                    <div class="post-card-stats post-card-stats--inline">
+                        <span class="post-card-views">👁 {{ post.total_views }}</span>
+                        <span class="post-card-comments">💬 {{ post.comments.count }}</span>
+                        <span class="post-card-likes">❤️ {{ post.likes.count }}</span>
+                    </div>
+                    <p class="post-card-content">{{ post.content|truncatechars:120 }}</p>
                     <div class="post-card-meta">
                         <span class="post-card-author">
-                            {% if post.author %}
-                                {{ post.author.profile.nickname }}
-                            {% else %}
-                                Аноним
-                            {% endif %}
+                            {% if post.author %}{{ post.author.profile.nickname }}{% else %}Аноним{% endif %}
                         </span>
                         <span class="post-card-date">{{ post.created_at|date:"d.m.Y" }}</span>
                     </div>
                 </div>
-            </li>
+            </a>
+        </li>
         {% endfor %}
     </ul>
     {% else %}
-        <p>Постов пока нет.</p>
+    <p class="no-posts">Постов пока нет.</p>
+    {% endif %}
+
+    {% if page_obj.has_other_pages %}
+    <div class="pagination">
+        <!-- ... пагинация как у вас ... -->
+    </div>
     {% endif %}
 </div>
 {% endblock %}

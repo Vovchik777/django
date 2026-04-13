@@ -1,0 +1,57 @@
+ <!-- Блок комментариев -->
+<div class="comments-section">
+    <h2 class="comments-title">
+        <span class="comments-count">{{ comments|length }}</span> комментариев
+    </h2>
+
+    {% if user.is_authenticated %}
+    <div class="comment-form-container">
+        <form method="post" action="{% url 'blog:add_comment' post.slug %}" class="comment-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <textarea name="content" placeholder="Напишите ваш комментарий..." rows="4" required></textarea>
+            </div>
+            <button type="submit" class="submit-comment-btn">Отправить комментарий</button>
+        </form>
+    </div>
+    {% else %}
+    <div class="login-prompt">
+        <p>Чтобы оставить комментарий, <a href="{% url 'accounts:login' %}">войдите</a> или <a href="{% url 'accounts:register' %}">зарегистрируйтесь</a>.</p>
+    </div>
+    {% endif %}
+
+    <div class="comments-list">
+        {% for comment in comments %}
+        <div class="comment-card" id="comment-{{ comment.id }}">
+            <div class="comment-header">
+                <div class="comment-author-avatar">
+                    <span class="avatar-placeholder">{{ comment.author.profile.nickname|first|upper }}</span>
+                </div>
+                <div class="comment-author-info">
+                    <span class="comment-author-name">
+                        {% if comment.author.profile.nickname %}
+                            {{ comment.author.profile.nickname }}
+                        {% else %}
+                            {{ comment.author.username }}
+                        {% endif %}
+                    </span>
+                    <span class="comment-date">{{ comment.created_at|date:"d.m.Y H:i" }}</span>
+                </div>
+            </div>
+            <div class="comment-body">
+                <p>{{ comment.content }}</p>
+            </div>
+            {% if user == comment.author or user.is_staff %}
+            <div class="comment-actions">
+                <button class="comment-action-btn edit-btn" data-comment-id="{{ comment.id }}">Редактировать</button>
+                <button class="comment-action-btn delete-btn" data-comment-id="{{ comment.id }}">Удалить</button>
+            </div>
+            {% endif %}
+        </div>
+        {% empty %}
+        <div class="no-comments">
+            <p>Пока нет комментариев. Будьте первым!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>

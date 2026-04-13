@@ -3,6 +3,7 @@
 {% block title %} {{ post.title }} {% endblock %}
 {% block extra_css %}
     <link rel="stylesheet" href="{% static '/css/blog/post_detail.css' %}">
+    <link rel="stylesheet" href="{% static '/css/blog/comments.css' %}">
 {% endblock %}
 {% block content %}
 
@@ -21,13 +22,26 @@
     <h1 class="detail-card-title">{{ post.title|upper }}</h1>
     
     <div class="detail-card-meta">
-        <div class="detail-card-author">
+        <a class="detail-card-author" href="#">
             {% if post.author %}
                 Автор: {{ post.author.profile.nickname }}
             {% else %}
                 Автор: Аноним
             {% endif %}
+        </a>
+        <div class="detail-card-views">
+            <span class="stat-icon">👁</span>
+            <span class="stat-count">{{ post.total_views }}</span>
+            <span class="stat-label">просмотров</span>
         </div>
+        
+        <form class="detail-card-likes" method="post" action="{% url 'blog:like_post' post.slug %}">
+            {% csrf_token %}
+            <button type="submit" class="like-button {% if user_has_liked %}liked{% endif %}" aria-label="{% if user_has_liked %}Убрать лайк{% else %}Лайкнуть пост{% endif %}" title="{% if user_has_liked %}Убрать лайк{% else %}Поставить лайк{% endif %}">
+                <span class="heart-icon">{% if user_has_liked %}♥{% else %}♡{% endif %}</span>
+                <span class="like-count">{{ post.likes.count }}</span>
+            </button>
+        </form>
         <div class="detail-card-date">
             Опубликовано: {{ post.created_at|date:"d.m.Y H:i" }}
         </div>
@@ -42,5 +56,8 @@
     {% endif %}
     
 </div>
+
+<!-- Секция комментариев -->
+{% include "blog/comments.html" %}
 
 {% endblock %}

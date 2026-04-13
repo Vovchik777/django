@@ -1,6 +1,6 @@
 from django import forms
 from django.core.exceptions import ValidationError
-from .models import Post
+from .models import Post, Comment
 
 
 class PostForm(forms.ModelForm):  # форма для создания поста
@@ -21,3 +21,10 @@ class PostForm(forms.ModelForm):  # форма для создания пост�
     class Meta:
         model = Post
         fields = ["title", "content", "image"]
+
+
+class CommentForm(forms.ModelForm):
+    class Meta:
+        model = Comment
+        fields = ["content"]
+        widgets = {"content": forms.Textarea(attrs={"rows": 4, "placeholder": "Напишите ваш комментарий...", "class": "comment-textarea"})}

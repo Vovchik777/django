@@ -2,16 +2,8 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    /* Вариант 1: Нежный градиент (по умолчанию) */
-    /* background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); */
-    /* Вариант 2: Тёплый градиент */
-    /* background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); */
-    /* Вариант 3: Холодный градиент */
-    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
-    /* Вариант 4: Пастельный градиент */
-    /* background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%); */
-    /* Вариант 5: Градиент с акцентом */
-    /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    /* Максимально насыщенный пастельный градиент */
+    background: linear-gradient(135deg, #9ab6ff 0%, #c0d8ff 100%);
     min-height: 100vh;
 }
 
@@ -21,9 +13,12 @@ a {
 }
 
 header {
-    background-color: #333;
+    background: linear-gradient(135deg, #8a5ff9, #5a7aff);
     color: #fff;
-    padding: 0 20px;
+    padding: 0 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    position: relative;
+    z-index: 1000;
 }
 
 /* Навигационное меню */
@@ -31,7 +26,9 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 0;
+    padding: 20px 0;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 nav ul {
@@ -42,6 +39,7 @@ nav ul {
     width: 100%;
     justify-content: space-between;
     align-items: center;
+    gap: 30px;
 }
 
 nav li {
@@ -55,16 +53,66 @@ nav li:first-child {
 
 nav li:first-child h1 {
     margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #ffffff, #e0e0ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Стиль для приветствия "Добро пожаловать" */
+nav li:nth-child(2) h1 {
+    margin: 0;
     font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #ffd166, #ff9e6d, #ff6b9d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 2px 8px rgba(255, 107, 157, 0.3);
+    transition: all 0.4s ease;
+    text-align: center;
+    padding: 0 1rem;
+}
+
+nav li:nth-child(2) h1:hover {
+    background: linear-gradient(90deg, #ff6b9d, #ff9e6d, #ffd166);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 4px 16px rgba(255, 107, 157, 0.5);
+    transform: translateY(-2px);
 }
 
 nav li:first-child a {
     color: #fff;
-    transition: color 0.3s;
+    transition: all 0.3s ease;
+    text-decoration: none;
 }
 
 nav li:first-child a:hover {
-    color: #ffcc00;
+    opacity: 0.9;
+}
+
+/* Ссылки навигации */
+nav a:not(.logout-button) {
+    color: rgba(255, 255, 255, 0.95);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    position: relative;
+}
+
+nav a:not(.logout-button):hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
 }
 
 /* Кнопка выхода справа */
@@ -73,24 +121,26 @@ nav li:last-child {
 }
 
 .logout-button {
-    background-color: #ff4444;
+    background: linear-gradient(135deg, #4aa0b2, #2a7c98);
     color: white;
     border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
+    padding: 12px 24px;
+    border-radius: 25px;
     cursor: pointer;
-    font-size: 16px;
-    font-weight: bold;
-    transition: background-color 0.3s, transform 0.2s;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    box-shadow: 0 4px 12px rgba(74, 160, 178, 0.4);
 }
 
 .logout-button:hover {
-    background-color: #cc0000;
-    transform: scale(1.05);
+    background: linear-gradient(135deg, #3a90a2, #1e6a80);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(74, 160, 178, 0.6);
 }
 
 .logout-button:active {
-    transform: scale(0.98);
+    transform: translateY(0);
 }
 /* Контейнер для уведомлений */
 .messages-container {

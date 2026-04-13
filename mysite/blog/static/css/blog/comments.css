@@ -1,0 +1,276 @@
+/* Стили для секции комментариев */
+.comments-section {
+    max-width: 900px;
+    margin: 60px auto 40px;
+    padding: 0 20px;
+}
+
+.comments-title {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.comments-count {
+    background: linear-gradient(135deg, #7d5af8, #4a6eff);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.5rem;
+    box-shadow: 0 6px 20px rgba(125, 90, 248, 0.4);
+}
+
+/* Форма комментария */
+.comment-form-container {
+    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.comment-form .form-group textarea {
+    width: 100%;
+    padding: 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: all 0.3s ease;
+    background: #fff;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.comment-form .form-group textarea:focus {
+    outline: none;
+    border-color: #6a11cb;
+    box-shadow: 0 0 0 4px rgba(106, 17, 203, 0.2);
+}
+
+.comment-form .form-group textarea::placeholder {
+    color: #aaa;
+}
+
+.submit-comment-btn {
+    margin-top: 20px;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, #4aa0b2, #2a7c98);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    box-shadow: 0 6px 20px rgba(74, 160, 178, 0.4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.submit-comment-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(74, 160, 178, 0.6);
+    background: linear-gradient(135deg, #3a90a2, #1e6a80);
+}
+
+.submit-comment-btn:active {
+    transform: translateY(0);
+}
+
+/* Приглашение войти */
+.login-prompt {
+    background: linear-gradient(145deg, #fff8e1, #ffecb3);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+    border: 1px solid #ffd54f;
+    color: #5d4037;
+}
+
+.login-prompt a {
+    color: #6a11cb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-prompt a:hover {
+    text-decoration: underline;
+}
+
+/* Список комментариев */
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.comment-card {
+    background: linear-gradient(145deg, #ffffff, #f5f5f5);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.comment-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    border-color: rgba(106, 17, 203, 0.2);
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.comment-author-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(106, 17, 203, 0.3);
+}
+
+.comment-author-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.comment-author-name {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.comment-date {
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 4px;
+}
+
+.comment-body {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 15px;
+    white-space: pre-line;
+    word-wrap: break-word;
+}
+
+.comment-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.comment-action-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.comment-action-btn.edit-btn {
+    background: rgba(33, 150, 243, 0.1);
+    color: #2196f3;
+}
+
+.comment-action-btn.edit-btn:hover {
+    background: rgba(33, 150, 243, 0.2);
+}
+
+.comment-action-btn.delete-btn {
+    background: rgba(244, 67, 54, 0.1);
+    color: #f44336;
+}
+
+.comment-action-btn.delete-btn:hover {
+    background: rgba(244, 67, 54, 0.2);
+}
+
+/* Нет комментариев */
+.no-comments {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(145deg, #f9f9f9, #eaeaea);
+    border-radius: 20px;
+    color: #666;
+    font-size: 1.2rem;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .comments-section {
+        padding: 0 15px;
+        margin-top: 40px;
+    }
+
+    .comments-title {
+        font-size: 1.8rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .comments-count {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    .comment-form-container {
+        padding: 20px;
+    }
+
+    .comment-card {
+        padding: 20px;
+    }
+
+    .comment-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .comment-author-avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    .comment-actions {
+        flex-direction: column;
+    }
+
+    .comment-action-btn {
+        width: 100%;
+    }
+}
